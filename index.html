@@ -1,66 +1,90 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>F-Zero 2027 for Switch</title>
-<meta name="description" content="The fan game F-Zero 2027, running on a modded Nintendo Switch.">
-<meta property="og:title" content="F-Zero 2027 for Switch"><meta property="og:description" content="A fan remake, running on a modded Nintendo Switch."><meta property="og:image" content="https://fzero2027-switch.github.io/img/capa.jpg">
-<link rel="icon" href="img/icone.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;600;800&display=swap">
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>F-Zero 2027 no Switch</title>
+<meta name="description" content="O remake de fã chegou ao Switch. Baixe grátis para Switch desbloqueado.">
+<meta property="og:title" content="F-Zero 2027 no Switch"><meta property="og:description" content="O remake de fã chegou ao Switch."><meta property="og:image" content="https://fzero2027-switch.github.io/midia/capa.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="midia/icone.png"><link rel="preload" href="midia/fonte.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:dark;--noite:#150b3a;--rosa:#ff2e9a;--verde:#c4f04a;--claro:#f5f1ff}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;background:var(--noite);color:var(--claro);font:17px/1.55 Saira,system-ui,sans-serif;overflow-x:clip}
-img,video{display:block;max-width:100%}a{color:inherit}
-header{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0}
-header::after{content:"";position:absolute;inset:0;background:linear-gradient(#150b3a99,#150b3a00 35%,#150b3a00 45%,#150b3acc 80%,var(--noite))}
-header>:not(.fundo){position:relative;z-index:1}
-nav{display:flex;justify-content:flex-end;gap:4px;padding:12px max(4vw,16px)}
-nav button{min-width:48px;min-height:44px;border:0;border-radius:8px;background:#150b3acc;color:var(--claro);font:600 15px Saira,sans-serif;cursor:pointer}
-nav button[aria-pressed=true]{background:var(--claro);color:var(--noite)}
-.logo{width:min(660px,86vw);margin:0 auto auto}
-.entra{padding:120px max(5vw,16px) 36px;display:flex;flex-wrap:wrap;gap:20px 48px;align-items:end;justify-content:space-between;max-width:1240px;width:100%;margin:0 auto}
-h1{font-weight:800;font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:0 0 10px;text-wrap:balance}
-h2{font-weight:800;font-size:clamp(28px,3.6vw,42px);line-height:1.1;margin:0 0 20px;text-wrap:balance}
-p{margin:0 0 12px;max-width:62ch}
-.baixa{display:inline-block;background:var(--verde);color:#1a2200;font-weight:800;font-size:20px;padding:16px 30px;border-radius:10px;text-decoration:none}
-.baixa:not([href]){background:#cfc8e6;color:#3a3158}
-:focus-visible{outline:3px solid var(--verde);outline-offset:3px}
-small{display:block;font-size:14px;margin-top:8px}
-section{padding:clamp(40px,6vw,80px) max(5vw,16px)}section>div{max-width:1140px;margin:0 auto}
-.palco{overflow:hidden;padding-block:12px 40px}
-.aparelho{position:relative;margin:0 auto;width:69%;padding:clamp(6px,1.4vw,18px);border-radius:6px;background:linear-gradient(180deg,#2b2b30 0%,#151518 22%,#0c0c0e 70%,#050506 100%);box-shadow:inset 0 1px 0 #fff3,0 0 0 1px #000,0 30px 60px #0009}
+@font-face{font-family:"Red Hat Display";src:url(midia/fonte.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--tinta:#111216;--cinza:#686b75;--gelo:#f4f5f8;--verm:#e2202c;--lado:clamp(20px,5vw,96px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{font:500 16px/1.5 "Red Hat Display",system-ui,sans-serif;color:var(--tinta);background:#fff;-webkit-font-smoothing:antialiased}
+img,video,canvas{display:block;max-width:100%}a{color:inherit}ol{padding:0;list-style:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h2{font-weight:700;font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.028em;text-wrap:balance}
+.sub{color:var(--cinza);font-size:clamp(16px,1.2vw,18px);max-width:36em;text-wrap:pretty}
+:focus-visible{outline:2px solid var(--verm);outline-offset:3px;border-radius:6px}
+.bt{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--verm);color:#fff;font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap;transition:background .2s}.bt:hover{background:#c41520}
+.lk{min-height:46px;padding:0 6px;font-weight:700;color:var(--tinta);text-decoration:underline;text-underline-offset:5px;text-decoration-color:#0003}.lk:hover{text-decoration-color:currentColor}
+.nota{font-size:14px;color:var(--cinza)}
+
+.topo{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:28px;height:56px;padding:0 var(--lado);font-size:14px;font-weight:600;transition:background .4s,color .4s}
+.topo .marca{margin-right:auto}.topo .marca img{width:112px;height:auto}
+.topo .bt{min-height:34px;padding:0 16px;font-size:14px}.idioma{display:flex}.idioma button{min-width:34px;min-height:44px;opacity:.55}.idioma button[aria-pressed=true]{opacity:1}
+.topo{background:#ffffffe0;backdrop-filter:saturate(1.6) blur(18px);-webkit-backdrop-filter:saturate(1.6) blur(18px)}
+.topo.escuro{background:linear-gradient(#0008,#0000);backdrop-filter:none;-webkit-backdrop-filter:none;color:#fff}
+
+/* abertura: o vídeo vira a composição, na mesma tela */
+.abre{position:relative;height:100svh;min-height:560px;overflow:hidden;background:#e8ebf4;transition:background .6s ease}
+.abre.pronto{background:#fff}
+.abre video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;background:#000}
+.abre.pronto video{opacity:0;visibility:hidden;transition:opacity .12s linear,visibility 0s .13s}
+.abre .arte{position:absolute;z-index:1;left:0;top:0;transform-origin:0 0;mix-blend-mode:multiply;will-change:transform;visibility:hidden}.abre.pronto .arte{visibility:visible}
+.abre .dir{position:absolute;z-index:2;left:58%;right:var(--lado);top:50%;transform:translateY(-50%);max-width:420px;opacity:0;visibility:hidden}
+.abre.pronto .dir{opacity:1;visibility:visible;transition:opacity .4s ease .34s}
+.abre h1 img{width:100%;height:auto}.frase{font-weight:600;font-size:clamp(20px,1.75vw,26px);line-height:1.25;letter-spacing:-.018em;margin:20px 0 24px}
+.acoes{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}.abre .nota{margin-top:14px}
+.som{position:absolute;z-index:4;right:var(--lado);bottom:26px;min-height:40px;padding:0 16px;border-radius:999px;background:#0009;color:#fff;font-size:14px;font-weight:600}.som:hover{background:#000c}.abre.pronto .som{display:none}
+.play{position:absolute;z-index:5;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:#000a;display:grid;place-items:center}.play:hover{background:#000c}.play svg{width:30px;height:30px;margin-left:5px;fill:#fff}.play[hidden],.abre.pronto .play{display:none}
+.pula{position:absolute;z-index:4;left:var(--lado);bottom:26px;min-height:40px;color:#fff;font-size:14px;font-weight:600;text-shadow:0 1px 8px #000}.abre.pronto .pula{display:none}
+
+.bloco{padding:clamp(72px,8vw,128px) var(--lado);text-align:center}.bloco .sub{margin:12px auto 0}
+.aparelho{position:relative;margin:clamp(36px,4vw,60px) auto 0;width:min(56%,760px);padding:clamp(5px,.95vw,13px);border-radius:5px;background:linear-gradient(180deg,#2b2b30 0%,#151518 22%,#0c0c0e 70%,#050506 100%);box-shadow:inset 0 1px 0 #fff3,0 0 0 1px #000;filter:drop-shadow(0 30px 30px #1b1f3a33)}
 .joycon{position:absolute;top:0;height:100%;aspect-ratio:360/1020}.joycon svg{display:block;width:100%;height:100%}.jc-e{right:100%}.jc-d{left:100%}
-.tela{position:relative;aspect-ratio:16/9;border-radius:clamp(4px,.8vw,12px);overflow:hidden;background:#000}.tela video{width:100%;height:100%;object-fit:cover}
-.som{display:block;margin:0 auto;min-height:48px;padding:0 26px;border:0;border-radius:10px;background:var(--claro);color:var(--noite);font:600 17px Saira,sans-serif;cursor:pointer}
-.instala{background:var(--rosa);color:#22001a}.instala>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 64px}
-ol{margin:0;padding-left:1.3em;font-size:19px}li{margin-bottom:14px;padding-left:6px}li::marker{font-weight:800}
-.naves{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
-figure{margin:0}figure img{width:100%;border-radius:14px}figcaption{margin-top:10px;font-weight:600}figcaption span{font-weight:400}
-.compara{--x:50%;position:relative;aspect-ratio:16/9;margin:28px 0;background:#000;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
-.compara img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}.compara .velho{background:#000;clip-path:inset(0 calc(100% - var(--x)) 0 0);image-rendering:pixelated}
-.compara i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#ffcf4a;pointer-events:none}
-.compara i::after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;transform:translate(-50%,-50%);background:#ffcf4a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M20 16v16l-9-8zM28 16v16l9-8z' fill='%23150b3a'/%3E%3C/svg%3E")}
-.compara input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.compara:focus-within{outline:3px solid var(--verde);outline-offset:3px}
-.anos{display:flex;justify-content:space-between;font-weight:600;margin:-18px 0 36px}
-.rola{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:13px 16px;border-bottom:1px solid #3b2d74;vertical-align:top}thead th{color:#ffcf4a;font-weight:800;font-size:20px;border-bottom:2px solid #ffcf4a}thead td{border:0}tbody th{font-weight:600;color:#c9bfec;width:18%}.igual td{text-align:center;color:#ffe9a0;background:#ffcf4a1a}
-.visita{display:inline-block;margin:32px 0 0;padding:14px 26px;border-radius:10px;background:var(--claro);color:var(--noite);font-weight:600;text-decoration:none}
-.telas{display:grid;gap:24px 16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:28px}.larga{grid-column:1/-1}.telas img{border-radius:0;aspect-ratio:16/9;object-fit:cover}
-[data-t=projt]{white-space:pre-line;max-width:none}
-footer{padding:32px max(5vw,16px) 48px;font-size:14px;background:#0d0626}footer p{max-width:1140px;margin:0 auto 6px}
-@media(max-width:720px){.telas{grid-template-columns:minmax(0,1fr)}th,td{padding:11px 8px;font-size:15px}thead th{font-size:16px}tbody th{width:auto}.instala>div{grid-template-columns:minmax(0,1fr)}.naves{grid-template-columns:repeat(2,minmax(0,1fr))}.palco{margin-inline:-12px}.fundo{object-position:50% 50%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body>
-<header><video class="fundo" autoplay muted loop playsinline poster="img/abertura.jpg" src="img/abertura.mp4" aria-hidden="true" tabindex="-1"></video><nav aria-label="Language"><button data-l="pt" lang="pt-BR">PT</button><button data-l="en" lang="en">EN</button><button data-l="fr" lang="fr">FR</button></nav>
-<img class="logo" src="img/logo.png" alt="F-Zero 2027">
-<div class="entra"><div><h1 data-t="titulo">Back to Mute City</h1><p data-t="sub">Pick one of four machines and race the 15 tracks of the 1990 classic on your modded Nintendo Switch.</p></div>
-<div><a class="baixa" id="baixa" data-t="baixar">Download</a><small data-t="tamanho">Zip, 245 MB</small></div></div></header>
-<section id="projeto"><div><h2 data-t="proj"></h2><p data-t="projt"></p>
-<div class="compara" id="compara"><img src="img/mute-city.webp" alt="Mute City, F-Zero 2027"><img class="velho" src="img/mute-city-1990.webp" alt="Mute City, F-Zero, 1990"><i></i><input type="range" min="0" max="100" value="50" step="1" id="corte"></div><div class="anos"><span>1990</span><span>2027</span></div>
-<div class="rola"><table><thead><tr><td></td><th scope="col">F-Zero, 1990</th><th scope="col">F-Zero 2027</th></tr></thead><tbody><tr><th scope="row" data-t="t1"></th><td data-t="t1a"></td><td data-t="t1b"></td></tr><tr><th scope="row" data-t="t2"></th><td data-t="t2a"></td><td data-t="t2b"></td></tr><tr><th scope="row" data-t="t3"></th><td data-t="t3a"></td><td data-t="t3b"></td></tr><tr><th scope="row" data-t="t4"></th><td data-t="t4a"></td><td data-t="t4b"></td></tr><tr class=igual><th scope="row" data-t="t5"></th><td colspan="2" data-t="t5a"></td></tr><tr><th scope="row" data-t="t6"></th><td data-t="t6a"></td><td data-t="t6b"></td></tr><tr class=igual><th scope="row" data-t="t7"></th><td colspan="2" data-t="t7a"></td></tr></tbody></table></div></div></section>
-<section><div><h2 data-t="lemb"></h2><p data-t="lembt"></p><div class="telas"><figure class="larga"><img src="img/escolha.webp" alt="" loading="lazy"><figcaption data-t="f1"></figcaption></figure><figure><img src="img/corrida.webp" alt="" loading="lazy"><figcaption data-t="f2"></figcaption></figure><figure><img src="img/tela-curva.webp" alt="" loading="lazy"><figcaption data-t="f3"></figcaption></figure></div>
-<a class="visita" href="https://vintageplayers.fr/f-zero-2027" target="_blank" rel="noopener" data-t="visita"></a></div></section>
-<section><div><h2 data-t="roda">Running on the Switch</h2><div class="palco"><div class="aparelho"><div class="joycon jc-e" aria-hidden="true"><svg viewBox="0 0 360 1020"><defs>
+.somc{display:inline-flex;align-items:center;gap:9px;min-height:44px;margin-top:clamp(26px,2.6vw,38px);padding:0 20px;border-radius:999px;background:#eef0f5;font-size:14px;font-weight:600}.somc:hover{background:#e3e6ee}.somc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.somc[aria-pressed=true]{background:var(--tinta);color:#fff}
+.tela{aspect-ratio:16/9;border-radius:clamp(3px,.6vw,9px);overflow:hidden;background:#000}.tela video{width:100%;height:100%;object-fit:cover}
+
+.naves{background:linear-gradient(#f4f5f8,#e6e8ef);padding-bottom:clamp(48px,5vw,80px)}
+.palco{position:relative;width:min(100%,980px);margin:4px auto 0}.palco canvas{width:100%;aspect-ratio:2.35/1;cursor:grab;touch-action:pan-y;outline-offset:-4px}.palco canvas:active{cursor:grabbing}
+.naves h3{font-weight:700;font-size:clamp(22px,2vw,30px);letter-spacing:-.022em;line-height:1.2}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:10px clamp(26px,3.6vw,56px);margin:18px 0 34px}.ficha dt{font-size:13px;color:var(--cinza)}.ficha dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.abas{display:inline-flex;gap:2px;padding:4px;border-radius:999px;background:#fff;box-shadow:0 1px 2px #1b1f3a1f}.abas button{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}.abas button:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}.abas button[aria-selected=true]{background:var(--tinta);color:#fff}
+
+.tv{position:relative;background:#0a0605;color:#f6ede2;overflow:hidden}
+.sala{position:relative;aspect-ratio:1672/941;width:100%}.sala .foto{position:absolute;inset:0;z-index:2;width:100%;height:100%}.sala .foto img{width:100%;height:100%}
+.sala #crt{position:absolute;z-index:1;left:51.6%;top:8.1%;width:32.1%;height:40.6%;max-width:none;background:#050a4a}
+.sala #luz{position:absolute;z-index:3;left:40%;top:-8%;width:55%;height:82%;max-width:none;filter:blur(60px);mix-blend-mode:screen;opacity:.2;pointer-events:none}
+.tv .txt{position:absolute;z-index:4;left:var(--lado);top:50%;transform:translateY(-50%);width:min(30%,380px)}.tv .txt:before{content:"";position:absolute;inset:-40% -45% -40% -60%;z-index:-1;background:radial-gradient(closest-side,#060302e6,#06030200)}
+.tv .sub{color:#d9cbbb;margin:12px 0 22px}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}.filtros button{min-height:38px;padding:0 14px;border-radius:999px;background:#ffffff1c;font-size:14px;font-weight:600}.filtros button:hover{background:#ffffff30}.filtros button[aria-pressed=true]{background:#f6ede2;color:#1c120b}
+
+.baixar .bt{margin-top:26px}
+.passos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.4vw,52px);max-width:980px;margin:clamp(48px,5vw,76px) auto 0;text-align:left;counter-reset:p}
+.passos li{counter-increment:p;font-size:15px;color:#3c3e47}.passos li:before{content:counter(p);display:block;font-weight:700;font-size:22px;color:var(--verm);margin-bottom:6px}
+footer{background:var(--gelo);color:var(--cinza);padding:28px var(--lado) 34px;font-size:12.5px;line-height:1.6}footer p{max-width:980px;margin:0 auto}footer p+p{margin-top:6px}
+
+@media(max-width:860px){
+.topo{gap:10px;height:52px}.topo .marca img{width:92px}
+.abre .dir{left:0;right:0;top:auto;bottom:max(6svh,24px);transform:none;max-width:none;padding:0 28px;text-align:center}.abre h1 img{width:min(78%,300px);margin:0 auto}.frase{font-size:20px;margin:14px 0 18px}.acoes{justify-content:center}
+.aparelho{width:71%}.bloco{padding-inline:20px}#rodando{padding-inline:10px}
+.palco{margin-inline:-20px;width:auto}.palco canvas{aspect-ratio:1.45/1}.ficha{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;gap:12px 44px;text-align:left}.abas{display:grid;grid-template-columns:1fr 1fr;border-radius:26px;width:100%;max-width:340px}.abas button{justify-content:flex-start}
+.tv .txt{position:relative;left:0;top:0;transform:none;width:auto;padding:64px 24px 26px;text-align:center}.tv .txt:before{display:none}.filtros{justify-content:center}
+.sala{aspect-ratio:941/1672}.sala #crt{left:10%;top:16.9%;width:80.1%;height:34%}.sala #luz{left:-10%;top:0;width:120%;height:70%}.sala:before{content:"";position:absolute;z-index:3;inset:0 0 auto;height:14%;background:linear-gradient(#0a0605,#0a060500)}
+.tv{display:flex;flex-direction:column}.tv .txt{order:-1}.passos{grid-template-columns:minmax(0,1fr);max-width:420px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition-duration:.01ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="topo escuro" id="topo"><a class="marca" href="#inicio"><img src="midia/logo.webp" width="1400" height="296" alt="F-Zero 2027"></a>
+<div class="idioma" role="group" aria-label="Idioma"><button data-l="pt">PT</button><button data-l="en">EN</button></div><a class="bt" data-dl data-t="baixar"></a></header>
+<main>
+<section class="abre" id="inicio"><img class="arte" id="arte" src="midia/arte.webp" width="1900" height="1309" alt="" data-alt="arte">
+<div class="dir"><h1><img src="midia/logo.webp" width="1400" height="296" alt="F-Zero 2027"></h1><p class="frase" data-t="frase"></p><div class="acoes"><a class="bt" data-dl data-t="gratis"></a><button class="lk" id="denovo" data-t="denovo"></button></div><p class="nota" data-t="nota"></p></div>
+<video id="vt" playsinline preload="auto"></video><button class="play" id="play" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></button><button class="pula" id="pula" data-t="pula"></button><button class="som" id="som"></button></section>
+
+<section class="bloco" id="rodando"><h2 data-t="roda"></h2><p class="sub" data-t="rodat"></p>
+<div class="aparelho"><div class="joycon jc-e" aria-hidden="true"><svg viewBox="0 0 360 1020"><defs>
 <clipPath id="cpe"><path d="M360,0H170A170,170 0 0 0 0,170V850A170,170 0 0 0 170,1020H360Z"/></clipPath>
 <linearGradient id="basee" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fdcfb"/><stop offset=".45" stop-color="#12a9dc"/><stop offset="1" stop-color="#0a6f98"/></linearGradient>
 <linearGradient id="ladoe" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
@@ -86,28 +110,94 @@ footer{padding:32px max(5vw,16px) 48px;font-size:14px;background:#0d0626}footer 
 <radialGradient id="covd" cx=".5" cy=".75" r=".65"><stop offset="0" stop-color="#3a3a41"/><stop offset="1" stop-color="#131316"/></radialGradient>
 <filter id="somd" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter>
 <filter id="grd"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0"/></filter>
-</defs><g clip-path="url(#cpd)"><rect width="360" height="1020" fill="url(#based)"/><rect width="360" height="1020" fill="url(#ladod)"/><rect width="360" height="1020" fill="url(#luzd)"/><rect width="360" height="1020" filter="url(#grd)" opacity=".07" style="mix-blend-mode:overlay"/><rect x="0" width="28" height="1020" fill="url(#trid)"/><path d="M0,0H190A170,170 0 0 1 360,170V850A170,170 0 0 1 190,1020H0Z" fill="none" stroke="url(#bordad)" stroke-width="7"/></g><rect x="92" y="84" width="56" height="17" rx="8.5" fill="#000" opacity=".5" filter="url(#somd)"/><rect x="92" y="80" width="56" height="17" rx="8.5" fill="url(#btd)"/><rect x="111" y="65" width="17" height="56" rx="8.5" fill="#000" opacity=".5" filter="url(#somd)"/><rect x="111" y="61" width="17" height="56" rx="8.5" fill="url(#btd)"/><circle cx="182" cy="224" r="37" fill="#000" opacity=".55" filter="url(#somd)"/><circle cx="182" cy="218" r="40" fill="#000" opacity=".28"/><circle cx="182" cy="218" r="35" fill="url(#btd)"/><path d="M157.5,198.75 A35,35 0 0 1 206.5,198.75" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><circle cx="264" cy="306" r="37" fill="#000" opacity=".55" filter="url(#somd)"/><circle cx="264" cy="300" r="40" fill="#000" opacity=".28"/><circle cx="264" cy="300" r="35" fill="url(#btd)"/><path d="M239.5,280.75 A35,35 0 0 1 288.5,280.75" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><circle cx="182" cy="388" r="37" fill="#000" opacity=".55" filter="url(#somd)"/><circle cx="182" cy="382" r="40" fill="#000" opacity=".28"/><circle cx="182" cy="382" r="35" fill="url(#btd)"/><path d="M157.5,362.75 A35,35 0 0 1 206.5,362.75" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="306" r="37" fill="#000" opacity=".55" filter="url(#somd)"/><circle cx="100" cy="300" r="40" fill="#000" opacity=".28"/><circle cx="100" cy="300" r="35" fill="url(#btd)"/><path d="M75.5,280.75 A35,35 0 0 1 124.5,280.75" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><circle cx="182" cy="600" r="84" fill="url(#pocod)"/><circle cx="182" cy="600" r="84" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><circle cx="182" cy="610" r="64" fill="#000" opacity=".7" filter="url(#somd)"/><circle cx="182" cy="600" r="64" fill="url(#cabd)"/><circle cx="182" cy="600" r="44" fill="url(#covd)"/><circle cx="182" cy="600" r="44" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><path d="M136,570 A64,64 0 0 1 228,570" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><circle cx="138" cy="815" r="34" fill="#000" opacity=".3"/><circle cx="138" cy="815" r="29" fill="url(#btd)"/><circle cx="138" cy="815" r="16" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/></svg></div><div class="tela"><video id="tela" muted loop playsinline preload="metadata" poster="img/tela.jpg" src="img/tela.mp4"></video></div></div></div><button class="som" id="som">Sound on</button></div></section>
-<section><div><h2 data-t="naves">Four machines, 15 tracks</h2><div class="naves"><figure><img src="img/blue-falcon.webp" alt="" loading="lazy"><figcaption>Blue Falcon <span>457 km/h</span></figcaption></figure><figure><img src="img/golden-fox.webp" alt="" loading="lazy"><figcaption>Golden Fox <span>438 km/h</span></figcaption></figure><figure><img src="img/wild-goose.webp" alt="" loading="lazy"><figcaption>Wild Goose <span>462 km/h</span></figcaption></figure><figure><img src="img/fire-stingray.webp" alt="" loading="lazy"><figcaption>Fire Stingray <span>478 km/h</span></figcaption></figure></div></div></section>
-<section class="instala"><div><div><h2 data-t="inst">How to install</h2><p data-t="precisa">You need a modded Switch running Atmosphère and about 600 MB of free space.</p><p data-t="teste">Tested on a Switch OLED. The game is in English and Portuguese.</p></div>
-<ol><li data-t="p1">Unzip the file and copy the “switch” folder to the root of the SD card. If it already exists, merge them.</li><li data-t="p2">Close any running game.</li><li data-t="p3">Open F-Zero 2027 from the homebrew menu with full memory access.</li></ol></div></section>
-<section><div><h2 data-t="quem">Credits</h2><p><span data-t="jogo">Original game:</span> <a href="https://vintageplayers.fr/f-zero-2027"><strong>F-Zero 2027</strong></a>, vintageplayers.fr</p><p><span data-t="port">Switch port:</span> <strong>Tiago</strong></p><p><span data-t="mod">3D machine models:</span> EinzelartigGames, Sketchfab, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC</a></p><p><span data-t="carr">Loader based on work by</span> Andy Nguyen (TheOfficialFloW), fgsfds, cloverpit_nx, laytonbmr_nx</p></div></section>
-<footer><p data-t="aviso">Free fan project, not affiliated with Nintendo. F-Zero and Nintendo Switch are trademarks of Nintendo.</p></footer>
-<script>{
-const LINK="https://www.mediafire.com/file/2tugz0ptct9vtjp/F-Zero-2027-Switch.zip/file"; // endereço do MediaFire
-const T={pt:{lemb:"Um jogo recente que traz lembranças",lembt:"A velocidade, a inércia e o jeito que a nave escapa na curva seguem de perto o jogo de 1990. Se você sabia Mute City de cor, suas mãos vão lembrar primeiro.",f1:"Escolha da nave",f2:"Na corrida",f3:"Tela curva e linhas de TV antiga, se você quiser",proj:"O projeto original",projt:"F-Zero 2027 é um remake gratuito do clássico de 1990, feito por um fã para PC.\nAqui ele foi adaptado para rodar no Switch.",visita:"Ver o projeto",corte:"Comparar 1990 e 2027",t1:"Console",t1a:"Super Famicom, Super Nintendo",t1b:"PC, em Unity. Agora também no Switch",t2:"Imagem",t2a:"256 × 224 pixels, Mode 7",t2b:"Alta resolução, gráficos de hoje",t3:"Música",t3a:"O chip de som do console",t3b:"Novas trilhas sonoras",t4:"Idiomas",t4a:"Depende do cartucho",t4b:"Francês, inglês e japonês no PC. Português e inglês no Switch",t5:"Conteúdo",t5a:"4 naves, 3 ligas, 15 pistas",t6:"Jogadores",t6a:"Um, contra todos os outros",t6b:"Um no Switch. No PC, também de 2 a 10 online",t7:"Sensações",t7a:"A mesma velocidade, as mesmas derrapagens, o mesmo suor nas curvas fechadas",titulo:"De volta a Mute City",sub:"Escolha uma das quatro naves e acelere pelas 15 pistas do clássico de 1990 no seu Nintendo Switch desbloqueado.",roda:"Rodando no Switch",naves:"Quatro naves, 15 pistas",mod:"Modelos 3D das naves:",liga:"Ligar o som",desliga:"Desligar o som",baixar:"Baixar",breve:"Em breve",tamanho:"Zip, 245 MB",inst:"Como instalar",precisa:"Precisa de um Switch desbloqueado com Atmosphère e cerca de 600 MB livres.",teste:"Testado em um Switch OLED. O jogo está em português e inglês.",p1:"Descompacte o arquivo e copie a pasta “switch” para a raiz do cartão. Se ela já existir, junte as duas.",p2:"Feche qualquer jogo aberto.",p3:"Abra o F-Zero 2027 pelo menu de homebrew, com a memória completa liberada.",quem:"Créditos",jogo:"Jogo original:",port:"Versão para Switch:",carr:"Carregador baseado no trabalho de",aviso:"Projeto de fã, gratuito, sem ligação com a Nintendo. F-Zero e Nintendo Switch são marcas da Nintendo."},
-en:{lemb:"A recent game that brings back memories",lembt:"The speed, the inertia and the way the machine slides in a corner stay close to the 1990 game. If you knew Mute City by heart, your hands will remember first.",f1:"Machine selection",f2:"On the track",f3:"Curved screen and old TV scanlines, if you want them",proj:"The original project",projt:"F-Zero 2027 is a free, fan-made PC remake of the 1990 classic.\nHere it has been adapted to run on the Switch.",visita:"See the project",corte:"Compare 1990 and 2027",t1:"System",t1a:"Super Famicom, Super Nintendo",t1b:"PC, in Unity. Now on Switch too",t2:"Picture",t2a:"256 × 224 pixels, Mode 7",t2b:"High resolution, today's graphics",t3:"Music",t3a:"The console's sound chip",t3b:"New soundtracks",t4:"Languages",t4a:"Depends on the cartridge",t4b:"French, English and Japanese on PC. English and Portuguese on Switch",t5:"Content",t5a:"4 machines, 3 leagues, 15 tracks",t6:"Players",t6a:"One, against everyone else",t6b:"One on Switch. On PC, also 2 to 10 online",t7:"Feel",t7a:"The same speed, the same drifts, the same sweat in the hairpins",breve:"Coming soon",liga:"Sound on",desliga:"Sound off"},
-fr:{lemb:"Un jeu récent qui se souvient",lembt:"La vitesse, l'inertie et la façon dont la machine décroche dans un virage restent au plus près du jeu de 1990. Si vous connaissiez Mute City par cœur, vos mains s'en souviendront en premier.",f1:"Choix de la machine",f2:"En course",f3:"Écran bombé et lignes de vieux téléviseur, si vous voulez",proj:"Le projet original",projt:"F-Zero 2027 est un remake gratuit du classique de 1990, créé par un fan pour PC.\nLe voici adapté pour tourner sur Switch.",visita:"Voir le projet",corte:"Comparer 1990 et 2027",t1:"Machine",t1a:"Super Famicom, Super Nintendo",t1b:"PC, sous Unity. Maintenant aussi sur Switch",t2:"Image",t2a:"256 × 224 pixels, Mode 7",t2b:"Haute résolution, graphismes d'aujourd'hui",t3:"Musique",t3a:"La puce sonore de la console",t3b:"De nouvelles bandes-son",t4:"Langues",t4a:"Selon la cartouche",t4b:"Français, anglais et japonais sur PC. Anglais et portugais sur Switch",t5:"Contenu",t5a:"4 machines, 3 ligues, 15 circuits",t6:"Joueurs",t6a:"Un seul, contre tous les autres",t6b:"Un seul sur Switch. Sur PC, aussi de 2 à 10 en ligne",t7:"Sensations",t7a:"La même vitesse, les mêmes glissades, la même sueur dans les épingles",titulo:"Retour à Mute City",sub:"Choisissez l'une des quatre machines et foncez sur les 15 circuits du classique de 1990, sur votre Nintendo Switch modifiée.",roda:"Sur la Switch",naves:"Quatre machines, 15 circuits",mod:"Modèles 3D des machines :",liga:"Activer le son",desliga:"Couper le son",baixar:"Télécharger",breve:"Bientôt disponible",tamanho:"Zip, 245 Mo",inst:"Installation",precisa:"Il faut une Switch modifiée avec Atmosphère et environ 600 Mo libres.",teste:"Testé sur une Switch OLED. Le jeu est en anglais et en portugais.",p1:"Décompressez le fichier et copiez le dossier « switch » à la racine de la carte SD. S'il existe déjà, fusionnez-les.",p2:"Fermez tout jeu ouvert.",p3:"Lancez F-Zero 2027 depuis le menu homebrew avec l'accès complet à la mémoire.",quem:"Crédits",jogo:"Jeu original :",port:"Version Switch :",carr:"Chargeur basé sur le travail de",aviso:"Projet de fan gratuit, sans lien avec Nintendo. F-Zero et Nintendo Switch sont des marques de Nintendo."}};
-const E=[...document.querySelectorAll("[data-t]")],B=[...document.querySelectorAll("nav button")],a=document.getElementById("baixa");
-for(const e of E)T.en[e.dataset.t]??=e.textContent;
-const corte=document.getElementById("corte"),cx=document.getElementById("compara");corte.oninput=()=>cx.style.setProperty("--x",corte.value+"%");
-cx.onpointerdown=cx.onpointermove=e=>{if(e.type=="pointermove"&&!e.buttons)return;const q=cx.getBoundingClientRect();corte.value=Math.max(0,Math.min(100,(e.clientX-q.left)/q.width*100));corte.oninput()};
-if(LINK)a.href=LINK;
-const v=document.getElementById("tela"),som=document.getElementById("som"),calmo=matchMedia("(prefers-reduced-motion:reduce)").matches;let lg="en";
-const rot=()=>som.textContent=T[lg][v.muted?"liga":"desliga"];
-som.onclick=()=>{v.muted=!v.muted;v.play();rot()};
-if(calmo)document.querySelector(".fundo").pause();
-new IntersectionObserver(e=>{if(e[0].isIntersecting){if(!calmo)v.play().catch(()=>{})}else v.pause()},{threshold:.3}).observe(v);
-const troca=l=>{lg=l;rot();corte.setAttribute("aria-label",T[l].corte);document.documentElement.lang=l=="pt"?"pt-BR":l;for(const e of E)e.textContent=T[l][e.dataset.t];if(!LINK)a.textContent=T[l].breve;for(const b of B)b.setAttribute("aria-pressed",b.dataset.l==l)};
-for(const b of B)b.onclick=()=>troca(b.dataset.l);
-const n=(navigator.language||"en").slice(0,2);troca(T[n]?n:"en");
-}</script></body></html>
+</defs><g clip-path="url(#cpd)"><rect width="360" height="1020" fill="url(#based)"/><rect width="360" height="1020" fill="url(#ladod)"/><rect width="360" height="1020" fill="url(#luzd)"/><rect width="360" height="1020" filter="url(#grd)" opacity=".07" style="mix-blend-mode:overlay"/><rect x="0" width="28" height="1020" fill="url(#trid)"/><path d="M0,0H190A170,170 0 0 1 360,170V850A170,170 0 0 1 190,1020H0Z" fill="none" stroke="url(#bordad)" stroke-width="7"/></g><rect x="92" y="84" width="56" height="17" rx="8.5" fill="#000" opacity=".5" filter="url(#somd)"/><rect x="92" y="80" width="56" height="17" rx="8.5" fill="url(#btd)"/><rect x="111" y="65" width="17" height="56" rx="8.5" fill="#000" opacity=".5" filter="url(#somd)"/><rect x="111" y="61" width="17" height="56" rx="8.5" fill="url(#btd)"/><circle cx="182" cy="224" r="37" fill="#000" opacity=".55" filter="url(#somd)"/><circle cx="182" cy="218" r="40" fill="#000" opacity=".28"/><circle cx="182" cy="218" r="35" fill="url(#btd)"/><path d="M157.5,198.75 A35,35 0 0 1 206.5,198.75" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><circle cx="264" cy="306" r="37" fill="#000" opacity=".55" filter="url(#somd)"/><circle cx="264" cy="300" r="40" fill="#000" opacity=".28"/><circle cx="264" cy="300" r="35" fill="url(#btd)"/><path d="M239.5,280.75 A35,35 0 0 1 288.5,280.75" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><circle cx="182" cy="388" r="37" fill="#000" opacity=".55" filter="url(#somd)"/><circle cx="182" cy="382" r="40" fill="#000" opacity=".28"/><circle cx="182" cy="382" r="35" fill="url(#btd)"/><path d="M157.5,362.75 A35,35 0 0 1 206.5,362.75" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="306" r="37" fill="#000" opacity=".55" filter="url(#somd)"/><circle cx="100" cy="300" r="40" fill="#000" opacity=".28"/><circle cx="100" cy="300" r="35" fill="url(#btd)"/><path d="M75.5,280.75 A35,35 0 0 1 124.5,280.75" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/><circle cx="182" cy="600" r="84" fill="url(#pocod)"/><circle cx="182" cy="600" r="84" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/><circle cx="182" cy="610" r="64" fill="#000" opacity=".7" filter="url(#somd)"/><circle cx="182" cy="600" r="64" fill="url(#cabd)"/><circle cx="182" cy="600" r="44" fill="url(#covd)"/><circle cx="182" cy="600" r="44" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/><path d="M136,570 A64,64 0 0 1 228,570" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/><circle cx="138" cy="815" r="34" fill="#000" opacity=".3"/><circle cx="138" cy="815" r="29" fill="url(#btd)"/><circle cx="138" cy="815" r="16" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="3"/></svg></div><div class="tela"><video id="vc" muted loop playsinline preload="metadata" src="midia/console.mp4" poster="midia/console.jpg"></video></div></div>
+<button class="somc" id="somc" aria-pressed="false"></button></section>
+
+<section class="bloco naves" id="naves"><h2 data-t="esc"></h2><p class="sub" data-t="esct"></p>
+<div class="palco"><canvas id="palco" tabindex="0" role="img" data-al="gira"></canvas></div>
+<h3 id="nome" aria-live="polite"></h3><dl class="ficha"><div><dt data-t="vel"></dt><dd id="f0"></dd></div><div><dt data-t="mot"></dt><dd id="f1"></dd></div><div><dt data-t="pot"></dt><dd id="f2"></dd></div><div><dt data-t="pes"></dt><dd id="f3"></dd></div></dl>
+<div class="abas" role="tablist" id="abas"></div></section>
+
+<section class="tv" id="tv"><div class="sala"><canvas id="crt" width="800" height="564" role="img" aria-label="F-Zero 2027"></canvas><picture class="foto"><source media="(max-width:860px)" srcset="midia/tv-cel.webp"><img src="midia/tv-pc.webp" alt="" loading="lazy"></picture><canvas id="luz" width="32" height="24" aria-hidden="true"></canvas></div>
+<div class="txt"><h2 data-t="tv"></h2><p class="sub" data-t="tvt"></p><div class="filtros" id="filtros"></div></div></section>
+
+<section class="bloco baixar" id="baixar"><h2 data-t="vez"></h2><p class="sub" data-t="req"></p><a class="bt" data-dl data-t="gratis"></a>
+<ol class="passos"><li data-t="p1"></li><li data-t="p2"></li><li data-t="p3"></li></ol></section>
+</main>
+<footer><p data-t="c0"></p><p data-t="c1"></p><p data-t="c2"></p></footer>
+<script src="midia/naves.js"></script>
+<script>
+const LINK="https://www.mediafire.com/file/2tugz0ptct9vtjp/F-Zero-2027-Switch.zip/file";
+const T={
+pt:{html:"pt-BR",baixar:"Baixar",gratis:"Baixar grátis",ver:"Ver o trailer",denovo:"Ver o vídeo de novo",pula:"Pular vídeo",som:"Ligar o som",mudo:"Desligar o som",frase:"O remake de fã chegou ao Switch.",nota:"Para Switch desbloqueado.",arte:"Nave saindo da tela de um Nintendo Switch",roda:"Na palma da mão.",rodat:"Grand Prix, treino e contra o relógio, com menus em português ou inglês.",esc:"Escolha a sua.",esct:"São quatro naves, cada uma com seu jeito de correr.",gira:"Nave em 3D. Use as setas do teclado para girar.",vel:"Velocidade máxima",mot:"Motor",pot:"Potência",pes:"Peso",cv:"cv",tv:"Saudade da TV de tubo?",tvt:"Nas opções do jogo, dá para curvar a tela e ligar as linhas da TV antiga. Escolha um filtro e veja.",fl:["Normal","Leve","Arcade","Fino","Trinitron","Máscara"],vez:"Sua vez de correr.",req:"Você precisa de um Switch desbloqueado com Atmosphère e 600 MB livres no cartão. Testado no Switch OLED.",p1:"Descompacte o zip e copie a pasta “switch” para a raiz do cartão. Se ela já existir, junte as duas.",p2:"Feche o jogo que estiver aberto. Segure R e abra qualquer jogo instalado, sem soltar o R até aparecer o menu de homebrew.",p3:"Escolha F-Zero 2027 na lista e corra.",c0:"F-Zero 2027: projeto original para PC.",c1:"Projeto de fã, gratuito, sem ligação com a Nintendo. F-Zero e Nintendo Switch são marcas da Nintendo.",c2:'Modelos 3D das naves: EinzelartigGames, no Sketchfab, adaptados, licença <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Carregador baseado no trabalho de Andy Nguyen (TheOfficialFloW), fgsfds, cloverpit_nx e laytonbmr_nx.'},
+en:{html:"en",baixar:"Download",gratis:"Download for free",ver:"Watch the trailer",denovo:"Watch the video again",pula:"Skip video",som:"Turn sound on",mudo:"Turn sound off",frase:"The fan remake is now on Switch.",nota:"For modded Switch.",arte:"A machine bursting out of a Nintendo Switch screen",roda:"In your hands.",rodat:"Grand Prix, practice and time attack, with menus in English or Portuguese.",esc:"Pick yours.",esct:"Four machines, each with its own way of racing.",gira:"3D machine. Use the arrow keys to turn it.",vel:"Top speed",mot:"Engine",pot:"Power",pes:"Weight",cv:"hp",tv:"Miss your old CRT?",tvt:"In the game options you can curve the screen and switch on old TV scanlines. Pick a filter and see.",fl:["Normal","Light","Arcade","Fine","Trinitron","Shadow mask"],vez:"Your turn to race.",req:"You need a modded Switch running Atmosphère and 600 MB free on the SD card. Tested on a Switch OLED.",p1:"Unzip the file and copy the “switch” folder to the root of the SD card. If it already exists, merge the two.",p2:"Close any running game. Hold R while opening any installed game, and keep holding it until the homebrew menu appears.",p3:"Pick F-Zero 2027 from the list and race.",c0:"F-Zero 2027: original project for PC.",c1:"Free fan project, not affiliated with Nintendo. F-Zero and Nintendo Switch are trademarks of Nintendo.",c2:'3D machine models: EinzelartigGames, on Sketchfab, adapted, licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Loader based on work by Andy Nguyen (TheOfficialFloW), fgsfds, cloverpit_nx and laytonbmr_nx.'}};
+const N=[["Blue Falcon","blue-falcon",457,"BF-2001 × 4",3200,1260,"#2458d6"],["Golden Fox","golden-fox",438,"GF-2614 × 4",2950,1020,"#f2b600"],["Wild Goose","wild-goose",462,"ES-8302 × 3",3670,1620,"#1f9a48"],["Fire Stingray","fire-stingray",478,"RS-5025 × 2",3800,1960,"#e63fa6"]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calmo=matchMedia("(prefers-reduced-motion:reduce)").matches,cel=matchMedia("(max-width:860px)");
+let lg="en",nave=0,filtro=2;const toca=v=>{const p=v.play();p&&p.catch(()=>{})};
+
+// abertura: o trailer é sempre a primeira coisa. Se o aparelho não deixar tocar sozinho, aparece o botão de play
+history.scrollRestoration="manual";if(!location.hash)scrollTo(0,0);
+let quer=true,preso=false,sobe=0;
+const mostraPlay=e=>{if(e.name==="NotAllowedError")$("#play").hidden=false};
+const roda=()=>{if(pronto||document.hidden)return;vt.muted=!quer||preso;const p=vt.play();txSom();p&&p.then(()=>$("#play").hidden=true).catch(e=>{if(e.name!=="NotAllowedError")return;if(!vt.muted){preso=true;vt.muted=true;txSom();const q=vt.play();q&&q.then(()=>$("#play").hidden=true).catch(mostraPlay)}else mostraPlay(e)})};
+// volume sobe aos poucos quando o som liga no meio do vídeo
+const abreSom=()=>{preso=false;vt.volume=0;vt.muted=false;txSom();const t0=performance.now();cancelAnimationFrame(sobe);const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1200));vt.volume=k*k;if(k<1)sobe=requestAnimationFrame(f)};sobe=requestAnimationFrame(f)};
+const gesto=e=>{if(!preso||!quer||(e.target.closest&&e.target.closest("#som,#pula,#play,#somc")))return;abreSom()};
+["click","keydown"].forEach(n=>document.addEventListener(n,gesto,true));
+const abre=$("#inicio"),vt=$("#vt"),arte=$("#arte");let pronto=false;
+const fim=()=>{const W=abre.clientWidth,H=abre.clientHeight,r=1309/1900;if(cel.matches){const w=Math.min(W*1.04,H*.58);return[(W-w)/2-w*.01,Math.max(58,H*.335-w*r/2),w]}const w=Math.min(W*.54,(H-90)/r*.94,1080);return[W*.55-w,(H-w*r)/2+18,w]};
+// posição do Switch no último quadro do vídeo, para ele não pular na troca
+const inicio=()=>{const W=abre.clientWidth,H=abre.clientHeight;if(cel.matches){const[x,y,w]=fim();return[x-w*.3,y-w*.2,w*1.6]}const s=Math.max(W/1920,H/1080),k=Math.max(0,Math.min(.46,(vt.currentTime||12)-11.958)),e=.9556+.0281*k;return[(W-1920*s)/2+(280-(42.56-26.9*k))/e*s,(H-1080*s)/2+(55-(23.95-15.2*k))/e*s,1480/e*s]};
+const poe=([x,y,w],tr)=>{arte.style.transition=tr;arte.style.width="1900px";arte.style.maxWidth="none";arte.style.transform=`translate(${x}px,${y}px) scale(${w/1900})`};
+function acaba(){if(pronto)return;pronto=true;poe(inicio(),"none");arte.getBoundingClientRect();abre.classList.add("pronto");requestAnimationFrame(()=>poe(fim(),calmo?"none":"transform .78s cubic-bezier(.22,.32,.14,1)"));cab()}
+function comeca(){pronto=false;abre.classList.remove("pronto");poe(inicio(),"none");vt.currentTime=0;roda();cab()}
+const fonte=()=>{const f=cel.matches?"trailer-cel":"trailer";if(vt.dataset.f===f)return;vt.dataset.f=f;vt.poster=`midia/${f}.jpg`;vt.src=`midia/${f}.mp4`;calmo?$("#play").hidden=false:roda()};
+// troca com o vídeo ainda andando, sem esperar ele parar
+const vigia=()=>{if(pronto||vt.paused)return;vt.currentTime>=(cel.matches?10.74:11.97)?acaba():requestAnimationFrame(vigia)};vt.addEventListener("playing",vigia);arte.decode&&arte.decode().catch(()=>{});
+vt.addEventListener("ended",acaba);vt.addEventListener("error",acaba);$("#pula").onclick=()=>{vt.pause();acaba()};$("#denovo").onclick=()=>{scrollTo({top:0});preso=false;vt.volume=1;calaC();comeca()};
+const txSom=()=>$("#som").textContent=vt.muted?T[lg].som:T[lg].mudo;$("#som").onclick=()=>{if(vt.muted){quer=true;abreSom();calaC()}else{quer=false;vt.muted=true;txSom()}if(vt.paused&&!pronto)roda()};
+addEventListener("resize",()=>{if(pronto)poe(fim(),"none")});cel.addEventListener("change",()=>{pronto?poe(fim(),"none"):fonte()});
+
+// naves
+const abas=$("#abas"),pal=$("#palco");let P3=null;try{P3=criaPalco(pal,calmo)}catch(e){pal.parentNode.hidden=true}
+N.forEach((n,i)=>{const b=document.createElement("button");b.setAttribute("role","tab");b.style.setProperty("--c",n[6]);b.textContent=n[0];b.onclick=()=>mostra(i,true);abas.append(b)});
+function calaC(){const v=$("#vc");if(!v.muted){v.muted=true;txC()}}
+abas.addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){mostra((nave+d+4)%4,true);abas.children[nave].focus()}});
+let carregou=false;function mostra(i,troca){nave=i;const n=N[i],f=x=>x.toLocaleString(T[lg].html);$("#nome").textContent=n[0];$("#f0").textContent=n[2]+" km/h";$("#f1").textContent=n[3];$("#f2").textContent=f(n[4])+" "+T[lg].cv;$("#f3").textContent=f(n[5])+" kg";[...abas.children].forEach((b,k)=>{b.setAttribute("aria-selected",k===i);b.tabIndex=k===i?0:-1});if(troca&&P3)P3.troca(n[1]).then(()=>P3.pre(N[(i+1)%4][1])).catch(()=>{})}
+if(P3){new IntersectionObserver(([e])=>{if(e.isIntersecting&&!carregou){carregou=true;mostra(nave,true)}},{rootMargin:"900px"}).observe(pal);new IntersectionObserver(([e])=>P3.liga(e.isIntersecting)).observe(pal)}
+
+// idioma
+function idioma(l){lg=T[l]?l:"en";const t=T[lg];document.documentElement.lang=t.html;$$("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);arte.alt=t.arte;$("#play").setAttribute("aria-label",t.ver);pal.setAttribute("aria-label",t.gira);$$("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lg));txSom();txC();document.title=lg==="pt"?"F-Zero 2027 no Switch":"F-Zero 2027 on Switch";[...$("#filtros").children].forEach((b,i)=>b.textContent=t.fl[i]);mostra(nave);try{localStorage.fz=lg}catch(e){}}
+$$("[data-l]").forEach(b=>b.onclick=()=>idioma(b.dataset.l));$$("[data-dl]").forEach(a=>a.href=LINK);
+const topo=$("#topo");function cab(){const r=s=>{const b=$(s).getBoundingClientRect();return b.top<=28&&b.bottom>28};topo.classList.toggle("escuro",(r("#inicio")&&!pronto)||r("#tv"))}addEventListener("scroll",cab,{passive:true});addEventListener("resize",cab);
+
+// TV
+for(let i=0;i<6;i++){const b=document.createElement("button");b.onclick=()=>{filtro=i;marca()};$("#filtros").append(b)}const marca=()=>[...$("#filtros").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===filtro));marca();
+const cv=$("#crt"),luz=$("#luz").getContext("2d"),src=document.createElement("video");Object.assign(src,{muted:true,loop:true,playsInline:true,preload:"none",src:"midia/jogo.mp4"});src.setAttribute("playsinline","");
+const gl=cv.getContext("webgl",{antialias:false,preserveDrawingBuffer:true});let tvVis=false,curva=1,liga=0;
+if(gl){const S=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};const P=gl.createProgram();
+gl.attachShader(P,S(gl.VERTEX_SHADER,"attribute vec2 a;varying vec2 u;void main(){u=a*.5+.5;gl_Position=vec4(a,0.,1.);}"));
+gl.attachShader(P,S(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 u;uniform sampler2D t;uniform float f,k,s,l,q;
+vec3 px(vec2 p){return pow(texture2D(t,vec2(p.x,1.-p.y)).rgb,vec3(2.2));}
+void main(){vec2 c=u*2.-1.;float ay=max(l,.004);vec2 z=vec2(c.x/min(1.,.25+l*1.6),c.y/ay);if(abs(z.y)>1.||abs(z.x)>1.){gl_FragColor=vec4(.012,.014,.05,1.);return;}
+vec2 d=z*(1.+k*vec2(.075,.10)*(z.yx*z.yx))*(1.-.055*k);vec2 p=clamp(d*.5+.5,.002,.998);vec3 o;
+if(f<.5){o=px(p);}else{float n=f<1.5?300.:f<2.5?208.:f<3.5?340.:f<4.5?250.:224.;if(q<n*3.)n=max(120.,floor(q/3.));float w=clamp((q/n-2.)/2.,.35,1.);vec2 g=vec2(1./420.,1./n);float L=(floor(p.y*n)+.5)/n;vec2 a=vec2(p.x,mix(p.y,L,.75*w));
+o=px(a)*.46+px(a-vec2(g.x*.5,0))*.22+px(a+vec2(g.x*.5,0))*.22+px(a+vec2(g.x*1.3,0))*vec3(.05,.1,.15)+px(a-vec2(g.x*1.3,0))*vec3(.15,.1,.05);
+vec3 b=vec3(0);for(int i=-2;i<=2;i++)for(int j=-1;j<=1;j++)b+=px(clamp(p+vec2(float(i),float(j)*1.6)*.008,0.,1.));b/=15.;o+=b*b*.4;
+float y=fract(p.y*n)-.5,fo=f<1.5?1.1:f<2.5?4.6:f<3.5?2.4:f<4.5?2.2:2.;float lu=dot(o,vec3(.3,.6,.1));o*=mix(1.,mix(exp(-y*y*fo*2.4),1.,lu*.35)*(1.+fo*.13),w);
+float x=gl_FragCoord.x,yy=gl_FragCoord.y;vec3 m=vec3(1);if(f>3.5&&f<4.5){float h=mod(x,3.);m=vec3(h<1.?1.4:.76,h>=1.&&h<2.?1.4:.76,h>=2.?1.4:.76);}
+if(f>4.5){float h=mod(x+mod(floor(yy/2.),2.)*1.5,3.);m=vec3(h<1.?1.55:.68,h>=1.&&h<2.?1.55:.68,h>=2.?1.55:.68);}o*=m;o*=.985+.015*sin(s*50.);}
+o*=1.-.42*pow(length(c)*.72,3.);o+=vec3(1.,.82,.6)*.02*pow(max(0.,1.-length(c-vec2(.7,.5))),2.);o+=(1.-l)*vec3(.7,.8,1.);gl_FragColor=vec4(pow(o,vec3(1./2.2)),1.);}`));gl.linkProgram(P);gl.useProgram(P);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(P,"a");gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+const U=n=>gl.getUniformLocation(P,n),uf=U("f"),uk=U("k"),us=U("s"),ul=U("l"),uq=U("q");let c=0;
+const quadro=ms=>{if(!tvVis)return;requestAnimationFrame(quadro);if(src.readyState<2)return;const w=Math.round(cv.clientWidth*Math.min(Math.max(devicePixelRatio,2),3)),h=Math.round(cv.clientHeight*Math.min(Math.max(devicePixelRatio,2),3));if(Math.abs(cv.width-w)>2){cv.width=w;cv.height=h;gl.viewport(0,0,w,h)}
+curva+=((filtro?1:0)-curva)*(calmo?1:.12);liga=calmo?1:Math.min(1,liga+.03+liga*.05);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src)}catch(e){tvVis=false;return}gl.uniform1f(uf,filtro);gl.uniform1f(uk,curva);gl.uniform1f(us,calmo?0:ms/1000);gl.uniform1f(ul,liga);gl.uniform1f(uq,cv.height);gl.drawArrays(gl.TRIANGLES,0,3);if(++c%4===0)luz.drawImage(src,0,0,32,24)};
+new IntersectionObserver(([e])=>{const v=e.isIntersecting;if(v&&!tvVis){tvVis=true;toca(src);if(calmo)setTimeout(()=>src.pause(),400);requestAnimationFrame(quadro)}else if(!v&&tvVis){tvVis=false;liga=0;src.pause()}},{threshold:.15}).observe(cv)}
+const vc=$("#vc"),bc=$("#somc");
+const txC=()=>{const on=!vc.muted;bc.setAttribute("aria-pressed",on);bc.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>${on?'<path d="M15.5 9a4.2 4.2 0 010 6M18 6.5a7.8 7.8 0 010 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`+T[lg][on?"mudo":"som"]};
+bc.onclick=()=>{vc.muted=!vc.muted;if(!vc.muted){vt.muted=true;toca(vc)}txC()};new IntersectionObserver(([e])=>e.isIntersecting&&!calmo?toca(vc):vc.pause(),{threshold:.2}).observe(vc);if(calmo)vc.controls=true;
+new IntersectionObserver(([e])=>{if(pronto)return;e.isIntersecting?(calmo&&vt.currentTime===0||roda()):vt.pause()},{threshold:.1}).observe(abre);
+$("#play").onclick=()=>{preso=false;roda()};document.addEventListener("visibilitychange",()=>document.hidden?vt.pause():scrollY<innerHeight*.9&&!(calmo&&vt.currentTime===0)&&roda());addEventListener("pageshow",e=>{if(e.persisted){scrollTo(0,0);comeca()}});
+let l0;try{l0=localStorage.fz}catch(e){}idioma(l0||(navigator.language||"en").slice(0,2));poe(inicio(),"none");fonte();cab();
+</script>
+</body></html>
