@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fzero2027-switch.github.io/sitemap.xml
